@@ -13,6 +13,8 @@ use function App\Http\escapeHtml;
     <title>Importar clientes</title>
 </head>
 <body>
+    <?php require dirname(__DIR__) . '/partials/nav.php'; ?>
+
     <h1>Importar clientes via JSON</h1>
 
     <form method="post" action="/importar_clientes.php" enctype="multipart/form-data">

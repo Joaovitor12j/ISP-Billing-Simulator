@@ -13,6 +13,8 @@ use function App\Http\escapeHtml;
     <title>Pagamento da Fatura #<?= escapeHtml((string) $fatura['id']) ?></title>
 </head>
 <body>
+    <?php require dirname(__DIR__) . '/partials/nav.php'; ?>
+
     <h1>Pagamento da Fatura #<?= escapeHtml((string) $fatura['id']) ?></h1>
 
     <?php if ($erros !== []): ?>

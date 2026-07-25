@@ -54,3 +54,39 @@ CREATE TABLE IF NOT EXISTS admins (
 INSERT INTO admins (usuario, senha_hash) VALUES
     ('admin', '$2y$10$tkhNlLboaea1ph6ICKT1e.tfc.U3BL9SLnx72Y6mwR0M009FSAlNG')
 ON DUPLICATE KEY UPDATE usuario = usuario;
+
+INSERT INTO planos (id, nome, velocidade_mbps, valor_mensal, dia_vencimento) VALUES
+    (1, 'Bronze 100M', 100, 79.90, 10),
+    (2, 'Prata 300M', 300, 99.90, 15),
+    (3, 'Ouro 500M', 500, 129.90, 5)
+ON DUPLICATE KEY UPDATE nome = nome;
+
+INSERT INTO clientes (id, nome, cpf, endereco, plano_id, created_at) VALUES
+    (1, 'Ana Beatriz Souza', '11122233344', 'Rua das Acacias, 120 - Centro', 1, '2026-01-08 09:00:00'),
+    (2, 'Carlos Eduardo Lima', '22233344455', 'Av. Brasil, 456 - Jardim Europa', 2, '2026-02-20 14:30:00'),
+    (3, 'Fernanda Oliveira Costa', '33344455566', 'Rua Sete de Setembro, 789 - Vila Nova', 3, '2026-03-01 10:15:00'),
+    (4, 'Marcos Vinicius Pereira', '44455566677', 'Rua das Palmeiras, 45 - Bela Vista', 1, '2026-04-12 16:45:00'),
+    (5, 'Juliana Ramos Alves', '55566677788', 'Av. das Nacoes, 300 - Centro', 2, '2026-05-05 11:20:00')
+ON DUPLICATE KEY UPDATE nome = nome;
+
+INSERT INTO faturas (id, cliente_id, competencia, valor, data_vencimento, status) VALUES
+    (1, 1, '2026-05', 79.90, '2026-05-10', 'paga'),
+    (2, 1, '2026-06', 79.90, '2026-06-10', 'paga'),
+    (3, 1, '2026-07', 79.90, '2026-07-10', 'aberta'),
+    (4, 2, '2026-05', 99.90, '2026-05-15', 'paga'),
+    (5, 2, '2026-06', 99.90, '2026-06-15', 'parcial'),
+    (6, 2, '2026-07', 99.90, '2026-07-15', 'aberta'),
+    (7, 3, '2026-06', 129.90, '2026-06-05', 'vencida'),
+    (8, 3, '2026-07', 129.90, '2026-07-05', 'aberta'),
+    (9, 4, '2026-07', 79.90, '2026-07-10', 'aberta'),
+    (10, 5, '2026-06', 99.90, '2026-06-15', 'paga'),
+    (11, 5, '2026-07', 99.90, '2026-07-15', 'aberta')
+ON DUPLICATE KEY UPDATE valor = valor;
+
+INSERT INTO pagamentos (id, fatura_id, valor_pago, data_pagamento, forma_pagamento) VALUES
+    (1, 1, 79.90, '2026-05-09', 'pix'),
+    (2, 2, 79.90, '2026-06-09', 'pix'),
+    (3, 4, 99.90, '2026-05-14', 'boleto'),
+    (4, 5, 50.00, '2026-06-14', 'pix'),
+    (5, 10, 99.90, '2026-06-14', 'cartao')
+ON DUPLICATE KEY UPDATE valor_pago = valor_pago;

@@ -13,6 +13,8 @@ use function App\Http\escapeHtml;
     <title>Planos</title>
 </head>
 <body>
+    <?php require dirname(__DIR__) . '/partials/nav.php'; ?>
+
     <h1>Planos</h1>
 
     <?php if ($erros !== []): ?>

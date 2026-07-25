@@ -93,7 +93,9 @@ docker compose exec php vendor/bin/phpunit tests/Fatura/CalcularValorProrataTest
 ├── composer.json
 ├── phpunit.xml
 ├── public/                   # pontos de entrada HTTP
+│   ├── index.php
 │   ├── login.php
+│   ├── logout.php
 │   ├── clientes.php
 │   ├── planos.php
 │   ├── faturas.php
@@ -114,7 +116,9 @@ docker compose exec php vendor/bin/phpunit tests/Fatura/CalcularValorProrataTest
 │   ├── auth/
 │   ├── clientes/
 │   ├── faturas/
+│   ├── home/
 │   ├── pagamentos/
+│   ├── partials/
 │   ├── planos/
 │   └── relatorios/
 └── tests/                    # PHPUnit espelhando src/
