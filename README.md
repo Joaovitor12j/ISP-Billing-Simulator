@@ -30,9 +30,9 @@ Pré-requisitos: Docker e Docker Compose.
    docker compose exec php composer install
    ```
 
-4. Acesse a aplicação em [http://localhost:8080/login.php](http://localhost:8080/login.php).
+4. Acesse a aplicação em [http://localhost:8080/](http://localhost:8080/) (redireciona para o login se não houver sessão ativa).
 
-O banco é criado e populado automaticamente pelo `docker/mysql/init.sql` (schema + seed do admin) na primeira subida dos containers.
+O banco é criado e populado automaticamente pelo `docker/mysql/init.sql` (schema + seed do admin e de dados de exemplo — planos, clientes, faturas e pagamentos) na primeira subida dos containers.
 
 ### Credenciais do admin (seed)
 
@@ -64,7 +64,9 @@ docker compose exec php vendor/bin/phpunit tests/Fatura/CalcularValorProrataTest
 |------|----------------------|---------------------------|
 | PHP procedural — formulários e HTTP | Formulários em `templates/*/pagina.php` processados pelos scripts de `public/` (`clientes.php`, `planos.php`, `faturas.php`, `pagamento.php`), com escape de saída via `src/Http/escapeHtml.php` | `feature/cadastro-cliente-plano`, `feature/geracao-fatura`, `feature/pagamento` |
 | PHP procedural — JSON | Exportação de fatura (`src/Fatura/exportarFaturaJson.php`, `public/exportar_fatura.php`) e importação de clientes (`src/Cliente/importarClientesJson.php`, `public/importar_clientes.php`) | `feature/import-export-json` |
-| PHP procedural — sessões e cookies | Login, logout e guarda de rotas via `$_SESSION` em `src/Auth/autenticarAdmin.php`, `src/Auth/estaAutenticado.php`, `src/Auth/exigirAutenticacao.php`, `src/Auth/logout.php` | `feature/auth-sessao` |
+| PHP procedural — sessões e cookies | Login, logout (`public/login.php`, `public/logout.php`) e guarda de rotas via `$_SESSION` em `src/Auth/autenticarAdmin.php`, `src/Auth/estaAutenticado.php`, `src/Auth/exigirAutenticacao.php`, `src/Auth/logout.php` | `feature/auth-sessao`, `feature/pagina-inicial-navegacao` |
+| Segurança — CSRF | Token por sessão validado em todo formulário `POST` (`src/Csrf/gerarTokenCsrf.php`, `tokenCsrfValido.php`, `exigirCsrf.php`, `campoCsrfHtml.php`) | `fix/csrf-formularios` |
+| Segurança — hardening de sessão e login | Cookie de sessão seguro (`src/Auth/iniciarSessaoSegura.php`) e bloqueio por tentativas falhas de login (`src/Auth/contaBloqueada.php`, `registrarTentativaFalha.php`, `resetarTentativasFalhas.php`) | `fix/hardening-sessao-login` |
 | PHP procedural — lógica de negócio | Cálculo de pro-rata (`src/Fatura/calcularValorProrata.php`), validações de CPF e campos (`src/Cliente/validarCpf.php`, `validarCamposCliente.php`, `src/Plano/validarCamposPlano.php`), controle de status de fatura (`src/Fatura/atualizarStatusFatura.php`) | `feature/cadastro-cliente-plano`, `feature/geracao-fatura`, `feature/pagamento` |
 | SQL — modelagem | Schema relacional com `planos`, `clientes`, `faturas`, `pagamentos` e `admins`, com chaves estrangeiras e índices (`docker/mysql/init.sql`) | `feature/schema-migrations` |
 | SQL — CRUD | CRUD completo de planos (`src/Plano/`) e clientes (`src/Cliente/`) via PDO com prepared statements | `feature/cadastro-cliente-plano` |
@@ -86,7 +88,7 @@ docker compose exec php vendor/bin/phpunit tests/Fatura/CalcularValorProrataTest
 ```
 .
 ├── docker/
-│   ├── mysql/init.sql        # schema + seed do admin
+│   ├── mysql/init.sql        # schema + seed do admin e dados de exemplo
 │   ├── nginx/default.conf
 │   └── php/Dockerfile
 ├── docker-compose.yml
@@ -106,6 +108,7 @@ docker compose exec php vendor/bin/phpunit tests/Fatura/CalcularValorProrataTest
 ├── src/                      # funções procedurais por domínio
 │   ├── Auth/
 │   ├── Cliente/
+│   ├── Csrf/
 │   ├── Database/
 │   ├── Fatura/
 │   ├── Http/
@@ -124,6 +127,7 @@ docker compose exec php vendor/bin/phpunit tests/Fatura/CalcularValorProrataTest
 └── tests/                    # PHPUnit espelhando src/
     ├── Auth/
     ├── Cliente/
+    ├── Csrf/
     ├── Fatura/
     ├── Pagamento/
     ├── Plano/
