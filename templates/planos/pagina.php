@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function App\Csrf\campoCsrfHtml;
 use function App\Http\escapeHtml;
 
 ?>
@@ -23,6 +24,8 @@ use function App\Http\escapeHtml;
     <?php endif; ?>
 
     <form method="post" action="/planos.php">
+        <?= campoCsrfHtml() ?>
+
         <?php if ($planoEmEdicao !== null && $planoEmEdicao['id'] !== null): ?>
             <input type="hidden" name="id" value="<?= escapeHtml((string) $planoEmEdicao['id']) ?>">
         <?php endif; ?>
@@ -69,7 +72,11 @@ use function App\Http\escapeHtml;
                     <td><?= escapeHtml((string) $plano['dia_vencimento']) ?></td>
                     <td>
                         <a href="/planos.php?editar=<?= escapeHtml((string) $plano['id']) ?>">Editar</a>
-                        <a href="/planos.php?excluir=<?= escapeHtml((string) $plano['id']) ?>" onclick="return confirm('Excluir plano?')">Excluir</a>
+                        <form method="post" action="/planos.php" onsubmit="return confirm('Excluir plano?')" style="display:inline">
+                            <input type="hidden" name="excluir" value="<?= escapeHtml((string) $plano['id']) ?>">
+                            <?= campoCsrfHtml() ?>
+                            <button type="submit">Excluir</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>

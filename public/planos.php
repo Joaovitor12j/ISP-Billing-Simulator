@@ -5,6 +5,7 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 use function App\Auth\exigirAutenticacao;
+use function App\Csrf\exigirCsrf;
 use function App\Plano\atualizarPlano;
 use function App\Plano\buscarPlanoPorId;
 use function App\Plano\criarPlano;
@@ -17,7 +18,16 @@ exigirAutenticacao();
 $erros = [];
 $planoEmEdicao = null;
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['excluir'])) {
+    exigirCsrf();
+    excluirPlano((int) $_POST['excluir']);
+    header('Location: /planos.php');
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigirCsrf();
+
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
     $id = $id === false ? null : $id;
 
@@ -52,12 +62,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'valor_mensal' => $valorMensal,
         'dia_vencimento' => $diaVencimento,
     ];
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['excluir'])) {
-    excluirPlano((int) $_GET['excluir']);
-    header('Location: /planos.php');
-    exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['editar'])) {

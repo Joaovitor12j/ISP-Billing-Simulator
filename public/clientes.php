@@ -12,6 +12,7 @@ use function App\Cliente\criarCliente;
 use function App\Cliente\excluirCliente;
 use function App\Cliente\listarClientes;
 use function App\Cliente\validarCamposCliente;
+use function App\Csrf\exigirCsrf;
 use function App\Plano\listarPlanos;
 use function App\Plano\planoExiste;
 
@@ -20,7 +21,16 @@ exigirAutenticacao();
 $erros = [];
 $clienteEmEdicao = null;
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['excluir'])) {
+    exigirCsrf();
+    excluirCliente((int) $_POST['excluir']);
+    header('Location: /clientes.php');
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigirCsrf();
+
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
     $id = $id === false ? null : $id;
 
@@ -59,12 +69,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'endereco' => $endereco,
         'plano_id' => $planoId,
     ];
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['excluir'])) {
-    excluirCliente((int) $_GET['excluir']);
-    header('Location: /clientes.php');
-    exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['editar'])) {
