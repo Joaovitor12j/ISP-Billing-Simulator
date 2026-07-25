@@ -62,7 +62,7 @@ final class InadimplenciaTest extends TestCase
         ]);
     }
 
-    public function test_fatura_vencida_ontem_nao_aparece_como_inadimplente_com_limite_de_30_dias(): void
+    public function test_deve_nao_listar_fatura_vencida_ontem_quando_limite_e_30_dias(): void
     {
         $this->criarFatura('2026-06', date('Y-m-d', strtotime('-1 day')), 'aberta');
 
@@ -71,7 +71,7 @@ final class InadimplenciaTest extends TestCase
         $this->assertSame([], $this->filtrarPorCliente($inadimplentes));
     }
 
-    public function test_fatura_vencida_ha_30_dias_aparece_como_inadimplente_com_limite_de_30_dias(): void
+    public function test_deve_listar_fatura_vencida_ha_30_dias_quando_limite_e_30_dias(): void
     {
         $this->criarFatura('2026-06', date('Y-m-d', strtotime('-30 days')), 'aberta');
 
@@ -81,7 +81,7 @@ final class InadimplenciaTest extends TestCase
         $this->assertSame(30, (int) $inadimplentes[0]['dias_atraso']);
     }
 
-    public function test_fatura_paga_nunca_aparece_independente_da_data_de_vencimento(): void
+    public function test_deve_nao_listar_fatura_paga_independente_da_data_de_vencimento(): void
     {
         $this->criarFatura('2026-01', date('Y-m-d', strtotime('-365 days')), 'paga');
 
@@ -90,7 +90,7 @@ final class InadimplenciaTest extends TestCase
         $this->assertSame([], $this->filtrarPorCliente($inadimplentes));
     }
 
-    public function test_fatura_vencida_ha_5_dias_aparece_como_inadimplente_com_limite_de_1_dia(): void
+    public function test_deve_listar_fatura_vencida_ha_5_dias_quando_limite_e_1_dia(): void
     {
         $this->criarFatura('2026-07', date('Y-m-d', strtotime('-5 days')), 'parcial');
 
