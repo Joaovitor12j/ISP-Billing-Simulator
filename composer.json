@@ -42,7 +42,11 @@
             "src/Fatura/atualizarStatusFatura.php",
             "src/Fatura/listarFaturasComFiltro.php",
             "src/Relatorio/receitaPorPlanoEMes.php",
-            "src/Relatorio/inadimplencia.php"
+            "src/Relatorio/inadimplencia.php",
+            "src/Auth/autenticarAdmin.php",
+            "src/Auth/estaAutenticado.php",
+            "src/Auth/logout.php",
+            "src/Auth/exigirAutenticacao.php"
         ]
     },
     "autoload-dev": {

@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+use function App\Auth\exigirAutenticacao;
 use function App\Cliente\listarClientes;
 use function App\Database\getConnection;
 use function App\Fatura\listarFaturasComFiltro;
 use function App\Relatorio\listarInadimplentes;
 use function App\Relatorio\receitaPorPlanoEMes;
+
+exigirAutenticacao();
 
 $conexao = getConnection();
 
