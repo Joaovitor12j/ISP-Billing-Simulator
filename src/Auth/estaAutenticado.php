@@ -6,9 +6,7 @@ namespace App\Auth;
 
 function estaAutenticado(): bool
 {
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-        session_start();
-    }
+    iniciarSessaoSegura();
 
     return isset($_SESSION['admin_id']);
 }

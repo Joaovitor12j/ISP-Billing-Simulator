@@ -46,7 +46,8 @@
             "src/Auth/autenticarAdmin.php",
             "src/Auth/estaAutenticado.php",
             "src/Auth/logout.php",
-            "src/Auth/exigirAutenticacao.php"
+            "src/Auth/exigirAutenticacao.php",
+            "src/Auth/iniciarSessaoSegura.php"
         ]
     },
     "autoload-dev": {

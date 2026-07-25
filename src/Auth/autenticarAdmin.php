@@ -17,10 +17,7 @@ function autenticarAdmin(PDO $conexao, string $usuario, string $senha): bool
         return false;
     }
 
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-        session_start();
-    }
-
+    iniciarSessaoSegura();
     session_regenerate_id(true);
     $_SESSION['admin_id'] = (int) $admin['id'];
 
