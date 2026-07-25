@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+use function App\Auth\exigirAutenticacao;
 use function App\Database\getConnection;
 use function App\Fatura\buscarFaturaPorId;
 use function App\Pagamento\listarPagamentosPorFatura;
 use function App\Pagamento\registrarPagamento;
+
+exigirAutenticacao();
 
 $erros = [];
 
