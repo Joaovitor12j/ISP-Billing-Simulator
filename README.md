@@ -40,6 +40,10 @@ O banco é criado e populado automaticamente pelo `docker/mysql/init.sql` (schem
 |---------|------------|
 | admin   | admin123   |
 
+## Escopo de autorização
+
+O sistema tem um único tipo de operador (`admins`), sem diferenciação de papéis (RBAC). Isso é intencional: o domínio simulado não apresenta múltiplos perfis de acesso, e a autenticação binária (`estaAutenticado()`) cobre a meta de "sessões e autorização de admins" avaliada no PDI. RBAC pode ser adicionado no futuro (coluna `role` em `admins` + uma função `exigirRole()`) caso surja um requisito de negócio real para isso.
+
 ## Testes
 
 Toda a suíte PHPUnit deve ser executada dentro do container `php`:
