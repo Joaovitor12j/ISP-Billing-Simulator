@@ -15,6 +15,10 @@
         "files": [
             "src/Database/connection.php",
             "src/Http/escapeHtml.php",
+            "src/Csrf/gerarTokenCsrf.php",
+            "src/Csrf/tokenCsrfValido.php",
+            "src/Csrf/exigirCsrf.php",
+            "src/Csrf/campoCsrfHtml.php",
             "src/Plano/criarPlano.php",
             "src/Plano/listarPlanos.php",
             "src/Plano/buscarPlanoPorId.php",
