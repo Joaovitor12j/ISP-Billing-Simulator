@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function App\Csrf\campoCsrfHtml;
 use function App\Http\escapeHtml;
 
 ?>
@@ -23,6 +24,8 @@ use function App\Http\escapeHtml;
     <?php endif; ?>
 
     <form method="post" action="/clientes.php">
+        <?= campoCsrfHtml() ?>
+
         <?php if ($clienteEmEdicao !== null && $clienteEmEdicao['id'] !== null): ?>
             <input type="hidden" name="id" value="<?= escapeHtml((string) $clienteEmEdicao['id']) ?>">
         <?php endif; ?>
@@ -76,7 +79,11 @@ use function App\Http\escapeHtml;
                     <td><?= escapeHtml($cliente['plano_nome']) ?></td>
                     <td>
                         <a href="/clientes.php?editar=<?= escapeHtml((string) $cliente['id']) ?>">Editar</a>
-                        <a href="/clientes.php?excluir=<?= escapeHtml((string) $cliente['id']) ?>" onclick="return confirm('Excluir cliente?')">Excluir</a>
+                        <form method="post" action="/clientes.php" onsubmit="return confirm('Excluir cliente?')" style="display:inline">
+                            <input type="hidden" name="excluir" value="<?= escapeHtml((string) $cliente['id']) ?>">
+                            <?= campoCsrfHtml() ?>
+                            <button type="submit">Excluir</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>

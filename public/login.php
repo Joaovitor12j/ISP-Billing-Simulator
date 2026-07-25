@@ -5,11 +5,17 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 use function App\Auth\autenticarAdmin;
+use function App\Csrf\exigirCsrf;
+use function App\Csrf\gerarTokenCsrf;
 use function App\Database\getConnection;
+
+gerarTokenCsrf();
 
 $erros = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigirCsrf();
+
     $usuario = trim((string) ($_POST['usuario'] ?? ''));
     $senha = (string) ($_POST['senha'] ?? '');
     $lembrarUsuario = isset($_POST['lembrar_usuario']);

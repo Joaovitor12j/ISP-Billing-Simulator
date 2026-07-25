@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function App\Csrf\campoCsrfHtml;
 use function App\Http\escapeHtml;
 
 ?>
@@ -23,6 +24,8 @@ use function App\Http\escapeHtml;
     <?php endif; ?>
 
     <form method="post" action="/login.php">
+        <?= campoCsrfHtml() ?>
+
         <label>
             Usuário
             <input type="text" name="usuario" value="<?= escapeHtml($usuarioPreenchido) ?>" required>
