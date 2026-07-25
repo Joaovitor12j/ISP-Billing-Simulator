@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+use function App\Auth\exigirAutenticacao;
 use function App\Database\getConnection;
 use function App\Fatura\exportarFaturaJson;
+
+exigirAutenticacao();
 
 $faturaId = filter_input(INPUT_GET, 'fatura_id', FILTER_VALIDATE_INT);
 

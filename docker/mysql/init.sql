@@ -40,3 +40,15 @@ CREATE TABLE IF NOT EXISTS pagamentos (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_pagamentos_fatura_id FOREIGN KEY (fatura_id) REFERENCES faturas (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS admins (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(50) NOT NULL,
+    senha_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_admins_usuario (usuario)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO admins (usuario, senha_hash) VALUES
+    ('admin', '$2y$10$tkhNlLboaea1ph6ICKT1e.tfc.U3BL9SLnx72Y6mwR0M009FSAlNG')
+ON DUPLICATE KEY UPDATE usuario = usuario;

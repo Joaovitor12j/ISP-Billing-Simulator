@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+use function App\Auth\exigirAutenticacao;
 use function App\Cliente\atualizarCliente;
 use function App\Cliente\buscarClientePorId;
 use function App\Cliente\cpfJaCadastrado;
@@ -13,6 +14,8 @@ use function App\Cliente\listarClientes;
 use function App\Cliente\validarCamposCliente;
 use function App\Plano\listarPlanos;
 use function App\Plano\planoExiste;
+
+exigirAutenticacao();
 
 $erros = [];
 $clienteEmEdicao = null;

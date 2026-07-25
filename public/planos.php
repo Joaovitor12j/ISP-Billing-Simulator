@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+use function App\Auth\exigirAutenticacao;
 use function App\Plano\atualizarPlano;
 use function App\Plano\buscarPlanoPorId;
 use function App\Plano\criarPlano;
 use function App\Plano\excluirPlano;
 use function App\Plano\listarPlanos;
 use function App\Plano\validarCamposPlano;
+
+exigirAutenticacao();
 
 $erros = [];
 $planoEmEdicao = null;
