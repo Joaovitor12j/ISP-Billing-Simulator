@@ -47,7 +47,10 @@
             "src/Auth/estaAutenticado.php",
             "src/Auth/logout.php",
             "src/Auth/exigirAutenticacao.php",
-            "src/Auth/iniciarSessaoSegura.php"
+            "src/Auth/iniciarSessaoSegura.php",
+            "src/Auth/contaBloqueada.php",
+            "src/Auth/registrarTentativaFalha.php",
+            "src/Auth/resetarTentativasFalhas.php"
         ]
     },
     "autoload-dev": {
