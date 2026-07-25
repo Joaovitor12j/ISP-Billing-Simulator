@@ -6,6 +6,7 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 
 use function App\Auth\exigirAutenticacao;
 use function App\Cliente\listarClientes;
+use function App\Csrf\exigirCsrf;
 use function App\Database\getConnection;
 use function App\Fatura\gerarFatura;
 use function App\Fatura\listarFaturas;
@@ -15,6 +16,8 @@ exigirAutenticacao();
 $erros = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigirCsrf();
+
     $clienteId = filter_input(INPUT_POST, 'cliente_id', FILTER_VALIDATE_INT);
     $clienteId = $clienteId === false ? null : $clienteId;
 

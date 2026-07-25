@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function App\Csrf\campoCsrfHtml;
 use function App\Http\escapeHtml;
 
 ?>
@@ -23,6 +24,8 @@ use function App\Http\escapeHtml;
     <?php endif; ?>
 
     <form method="post" action="/faturas.php">
+        <?= campoCsrfHtml() ?>
+
         <label>
             Cliente
             <select name="cliente_id" required>

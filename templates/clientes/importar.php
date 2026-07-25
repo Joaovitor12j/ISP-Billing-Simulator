@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function App\Csrf\campoCsrfHtml;
 use function App\Http\escapeHtml;
 
 ?>
@@ -15,6 +16,8 @@ use function App\Http\escapeHtml;
     <h1>Importar clientes via JSON</h1>
 
     <form method="post" action="/importar_clientes.php" enctype="multipart/form-data">
+        <?= campoCsrfHtml() ?>
+
         <label>
             Arquivo JSON
             <input type="file" name="arquivo" accept=".json,application/json" required>

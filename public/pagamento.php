@@ -5,6 +5,7 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 use function App\Auth\exigirAutenticacao;
+use function App\Csrf\exigirCsrf;
 use function App\Database\getConnection;
 use function App\Fatura\buscarFaturaPorId;
 use function App\Pagamento\listarPagamentosPorFatura;
@@ -18,6 +19,8 @@ $faturaId = filter_input(INPUT_GET, 'fatura_id', FILTER_VALIDATE_INT);
 $faturaId = $faturaId === false ? null : $faturaId;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigirCsrf();
+
     $faturaIdPost = filter_input(INPUT_POST, 'fatura_id', FILTER_VALIDATE_INT);
     $faturaId = $faturaIdPost === false ? null : $faturaIdPost;
 

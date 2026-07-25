@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function App\Csrf\campoCsrfHtml;
 use function App\Http\escapeHtml;
 
 ?>
@@ -29,6 +30,7 @@ use function App\Http\escapeHtml;
 
     <?php if ($fatura['status'] !== 'paga'): ?>
         <form method="post" action="/pagamento.php">
+            <?= campoCsrfHtml() ?>
             <input type="hidden" name="fatura_id" value="<?= escapeHtml((string) $fatura['id']) ?>">
 
             <label>
