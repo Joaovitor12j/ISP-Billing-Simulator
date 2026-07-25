@@ -12,6 +12,8 @@ use function App\Http\escapeHtml;
     <title>Relatórios</title>
 </head>
 <body>
+    <?php require dirname(__DIR__) . '/partials/nav.php'; ?>
+
     <h1>Relatórios</h1>
 
     <h2>Faturas</h2>
