@@ -73,7 +73,7 @@ docker compose exec php vendor/bin/phpunit tests/Fatura/CalcularValorProrataTest
 | SQL — filtros | Listagem de faturas com filtros (`src/Fatura/listarFaturasComFiltro.php`) | `feature/geracao-fatura`, `feature/relatorios` |
 | SQL — joins e agregações | Relatórios de receita por plano e mês e de inadimplência (`src/Relatorio/receitaPorPlanoEMes.php`, `src/Relatorio/inadimplencia.php`) | `feature/relatorios` |
 | Git — fluxo de branches e commits | Uma branch `feature/*`/`chore/*` por entrega, merge via Pull Request para `main`, commits em conventional commits | todas as branches listadas nesta tabela |
-| Git — `.gitignore` | Exclusão de `vendor/`, `.env`, `.idea/`, `node_modules/`, `*.log` e `CLAUDE.md` | `chore/setup-docker-composer` |
+| Git — `.gitignore` | Exclusão de `vendor/`, `.env`, `.idea/`, `node_modules/`, `*.log`| `chore/setup-docker-composer` |
 | PHPUnit — pro-rata | `tests/Fatura/CalcularValorProrataTest.php` | `feature/geracao-fatura` |
 | PHPUnit — pagamento | `tests/Pagamento/RegistrarPagamentoTest.php` | `feature/pagamento` |
 | PHPUnit — inadimplência | `tests/Relatorio/InadimplenciaTest.php` | `feature/relatorios` |
